@@ -1,0 +1,10 @@
+const { Telegraf, Markup } = require('telegraf');
+if (!process.env.BOT_TOKEN) throw new Error('Set BOT_TOKEN in environment variables');
+const bot = new Telegraf(process.env.BOT_TOKEN);
+bot.start(ctx => ctx.reply('Welcome to SMART HOST!', Markup.keyboard([['Help']]).resize()));
+bot.help(ctx => ctx.reply('Use /start or /help.'));
+bot.hears('Help', ctx => ctx.reply('Use /start or /help.'));
+bot.catch(err => console.error('Bot error:', err.message));
+bot.launch().then(() => console.log('Bot started'));
+process.once('SIGINT', () => bot.stop('SIGINT'));
+process.once('SIGTERM', () => bot.stop('SIGTERM'));
